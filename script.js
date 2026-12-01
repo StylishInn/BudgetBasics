@@ -1434,3 +1434,350 @@ if (document.readyState === "loading") {
     setupDebtRepaymentPlanner();
 
 }
+// =====================================
+// SAVINGS TRACKER
+// =====================================
+
+function setupSavingsTracker() {
+
+    const targetForm = $("savingsTrackerTargetForm");
+    const contributionForm = $("savingsTrackerContributionForm");
+
+    // Run only on pages containing the Savings Tracker
+    if (!targetForm || !contributionForm) return;
+
+    const trackerTarget = $("trackerTarget");
+    const trackerContribution = $("trackerContribution");
+
+    const targetError = $("trackerTargetError");
+    const contributionError = $("trackerContributionError");
+
+    const totalDisplay = $("trackerTotal");
+    const remainingDisplay = $("trackerRemaining");
+
+    const progressBar = $("trackerProgressBar");
+    const progressText = $("trackerProgressText");
+
+    const historyList = $("trackerHistory");
+    const clearButton = $("clearSavingsHistory");
+
+    const storageKey = "budgetBasicsSavingsTracker";
+
+
+    // Load saved information
+    let trackerData = {
+        target: 0,
+        contributions: []
+    };
+
+    try {
+
+        const savedData = localStorage.getItem(storageKey);
+
+        if (savedData) {
+
+            const parsedData = JSON.parse(savedData);
+
+            if (
+                Number.isFinite(parsedData.target) &&
+                parsedData.target >= 0 &&
+                Array.isArray(parsedData.contributions)
+            ) {
+
+                trackerData = {
+                    target: parsedData.target,
+                    contributions: parsedData.contributions.filter(function (entry) {
+
+                        return (
+                            entry &&
+                            Number.isFinite(entry.amount) &&
+                            entry.amount > 0 &&
+                            typeof entry.date === "string"
+                        );
+
+                    }).slice(0, 1000)
+
+                };
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.error("Could not load savings data:", error);
+
+    }
+
+
+    // Format Nigerian naira
+    function formatNaira(amount) {
+
+        return "₦" + amount.toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // Save tracker information
+    function saveTrackerData() {
+
+        try {
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(trackerData)
+            );
+
+            return true;
+
+        } catch (error) {
+
+            console.error("Could not save savings data:", error);
+
+            contributionError.textContent =
+                "Your browser could not save this information. Please check your browser storage.";
+
+            return false;
+
+        }
+
+    }
+
+
+    // Calculate total savings
+    function getTotalSavings() {
+
+        return trackerData.contributions.reduce(
+            function (total, entry) {
+
+                return total + entry.amount;
+
+            },
+            0
+        );
+
+    }
+
+
+    // Update savings display
+    function updateSavingsDisplay() {
+
+        const total = getTotalSavings();
+
+        const remaining = Math.max(
+            0,
+            trackerData.target - total
+        );
+
+        const progress = trackerData.target > 0
+            ? Math.min((total / trackerData.target) * 100, 100)
+            : 0;
+
+
+        totalDisplay.textContent = formatNaira(total);
+
+        remainingDisplay.textContent =
+            formatNaira(remaining);
+
+        progressBar.value = progress;
+
+        progressText.textContent =
+            progress.toFixed(1) + "% complete";
+
+
+        // Display contribution history
+        historyList.textContent = "";
+
+        if (trackerData.contributions.length === 0) {
+
+            const emptyMessage = document.createElement("li");
+
+            emptyMessage.textContent =
+                "No contributions recorded yet.";
+
+            historyList.appendChild(emptyMessage);
+
+        } else {
+
+            trackerData.contributions.forEach(function (entry) {
+
+                const listItem = document.createElement("li");
+
+                listItem.textContent =
+                    formatNaira(entry.amount) +
+                    " — " + entry.date;
+
+                historyList.appendChild(listItem);
+
+            });
+
+        }
+
+    }
+
+
+    // Save savings target
+    targetForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        targetError.textContent = "";
+        contributionError.textContent = "";
+
+        const target = Number(trackerTarget.value);
+
+        if (
+            trackerTarget.value.trim() === "" ||
+            !Number.isFinite(target) ||
+            target <= 0 ||
+            !Number.isFinite(target + getTotalSavings())
+        ) {
+
+            targetError.textContent =
+                "Please enter a valid savings target.";
+
+            return;
+
+        }
+
+        trackerData.target = target;
+
+        if (!saveTrackerData()) return;
+
+        updateSavingsDisplay();
+
+        targetError.textContent =
+            "Your savings target has been saved successfully!";
+
+    });
+
+
+    // Record a new savings contribution
+    contributionForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        contributionError.textContent = "";
+        targetError.textContent = "";
+
+        const amount = Number(trackerContribution.value);
+
+        if (
+            trackerData.target <= 0
+        ) {
+
+            contributionError.textContent =
+                "Please set your savings target before recording contributions.";
+
+            return;
+
+        }
+
+        if (
+            trackerContribution.value.trim() === "" ||
+            !Number.isFinite(amount) ||
+            amount <= 0 ||
+            !Number.isFinite(getTotalSavings() + amount)
+        ) {
+
+            contributionError.textContent =
+                "Please enter a valid contribution amount.";
+
+            return;
+
+        }
+
+
+        // Record contribution
+        const contribution = {
+
+            amount: amount,
+
+            date: new Date().toLocaleDateString("en-NG", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            })
+
+        };
+
+
+        trackerData.contributions.unshift(contribution);
+
+        if (!saveTrackerData()) {
+
+            trackerData.contributions.shift();
+
+            return;
+
+        }
+
+        contributionForm.reset();
+
+        updateSavingsDisplay();
+
+        contributionError.textContent =
+            "Your savings contribution has been recorded!";
+
+    });
+
+
+    // Clear savings tracker
+    clearButton.addEventListener("click", function () {
+
+        const confirmed = confirm(
+            "Are you sure you want to clear your savings target and contribution history?"
+        );
+
+        if (!confirmed) return;
+
+
+        const previousData = trackerData;
+
+        trackerData = {
+            target: 0,
+            contributions: []
+        };
+
+        if (!saveTrackerData()) {
+
+            trackerData = previousData;
+
+            return;
+
+        }
+
+        targetForm.reset();
+        contributionForm.reset();
+
+        targetError.textContent = "";
+        contributionError.textContent =
+            "Your Savings Tracker has been cleared.";
+
+        updateSavingsDisplay();
+
+    });
+
+
+    // Show saved information when the page opens
+    updateSavingsDisplay();
+
+}
+
+
+// Start Savings Tracker when the page is ready
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupSavingsTracker
+    );
+
+} else {
+
+    setupSavingsTracker();
+
+}

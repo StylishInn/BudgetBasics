@@ -368,7 +368,104 @@
     </div>
 
 </div>
+    <!-- SAVINGS TRACKER -->
 
+<div class="panel">
+
+    <h3>5. Savings Tracker</h3>
+
+    <p>
+        Record your savings contributions and monitor
+        your progress towards your financial goals.
+    </p>
+
+    <!-- SET SAVINGS TARGET -->
+
+    <form id="savingsTrackerTargetForm">
+
+        <label for="trackerTarget">
+            Your savings target (₦)
+        </label>
+
+        <input type="number"
+               id="trackerTarget"
+               placeholder="e.g. 500000"
+               min="0.01"
+               step="any"
+               required>
+
+        <button type="submit" class="btn primary">
+            Save Savings Target
+        </button>
+
+    </form>
+
+    <p id="trackerTargetError" role="alert"></p>
+
+
+    <!-- RECORD SAVINGS -->
+
+    <form id="savingsTrackerContributionForm">
+
+        <label for="trackerContribution">
+            Contribution amount (₦)
+        </label>
+
+        <input type="number"
+               id="trackerContribution"
+               placeholder="e.g. 20000"
+               min="0.01"
+               step="any"
+               required>
+
+        <button type="submit" class="btn primary">
+            Record Savings
+        </button>
+
+    </form>
+
+    <p id="trackerContributionError" role="alert"></p>
+
+
+    <!-- SAVINGS PROGRESS -->
+
+    <div id="savingsTrackerSummary" aria-live="polite">
+
+        <h3>Your Savings Progress</h3>
+
+        <p>Total saved:</p>
+        <strong id="trackerTotal">₦0</strong>
+
+        <p>Amount remaining:</p>
+        <strong id="trackerRemaining">₦0</strong>
+
+        <p>Progress towards your target:</p>
+
+        <progress id="trackerProgressBar"
+                  value="0"
+                  max="100">
+        </progress>
+
+        <p id="trackerProgressText">0% complete</p>
+
+    </div>
+
+
+    <!-- SAVINGS HISTORY -->
+
+    <h3>Contribution History</h3>
+
+    <ul id="trackerHistory">
+        <li>No contributions recorded yet.</li>
+    </ul>
+
+    <button type="button"
+            id="clearSavingsHistory"
+            class="btn">
+        Clear Savings Tracker
+    </button>
+
+</div>
 
     <!-- FUTURE INCOME CALCULATOR -->
 
