@@ -1018,3 +1018,245 @@ updateWebsiteClock();
 
 // Update time every second
 setInterval(updateWebsiteClock, 1000);
+
+// =====================================
+// SAVINGS GOAL CALCULATOR
+// =====================================
+
+function setupSavingsGoalCalculator() {
+
+    const savingsForm = document.getElementById("savingsGoalForm");
+
+    if (!savingsForm) return;
+
+    const savingsTarget = document.getElementById("savingsTarget");
+    const currentSavings = document.getElementById("currentSavings");
+    const monthlySaving = document.getElementById("monthlySaving");
+
+    const savingsError = document.getElementById("savingsError");
+    const savingsResult = document.getElementById("savingsResult");
+
+    const savingsRemaining = document.getElementById("savingsRemaining");
+    const savingsMonths = document.getElementById("savingsMonths");
+
+
+    // Format amounts in Nigerian naira
+    function formatNaira(amount) {
+
+        return "₦" + amount.toLocaleString("en-NG", {
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // Calculate savings goal
+    savingsForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const target = Number(savingsTarget.value);
+        const saved = Number(currentSavings.value);
+        const monthly = Number(monthlySaving.value);
+
+
+        savingsError.textContent = "";
+        savingsResult.hidden = true;
+
+
+        // Validate inputs
+        if (
+            savingsTarget.value.trim() === "" ||
+            currentSavings.value.trim() === "" ||
+            monthlySaving.value.trim() === "" ||
+            !Number.isFinite(target) ||
+            !Number.isFinite(saved) ||
+            !Number.isFinite(monthly) ||
+            target <= 0 ||
+            saved < 0 ||
+            monthly <= 0
+        ) {
+
+            savingsError.textContent =
+                "Please enter a valid savings target, current savings and monthly contribution.";
+
+            return;
+
+        }
+
+
+        // Calculate remaining savings
+        const remaining = Math.max(0, target - saved);
+
+        savingsRemaining.textContent = formatNaira(remaining);
+
+
+        // Check whether the goal has been achieved
+        if (remaining === 0) {
+
+            savingsMonths.textContent = "Goal already achieved!";
+
+        } else {
+
+            const months = Math.ceil(remaining / monthly);
+
+            savingsMonths.textContent =
+                months + (months === 1 ? " month" : " months");
+
+        }
+
+
+        // Display results
+        savingsResult.hidden = false;
+
+    });
+
+}
+
+
+// Run when the page is ready
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupSavingsGoalCalculator
+    );
+
+} else {
+
+    setupSavingsGoalCalculator();
+
+}
+// =====================================
+// EMERGENCY FUND CALCULATOR
+// =====================================
+
+function setupEmergencyFundCalculator() {
+
+    const emergencyForm = $("emergencyFundForm");
+
+    // Only run on pages containing this calculator
+    if (!emergencyForm) return;
+
+    const essentialExpenses = $("essentialExpenses");
+    const emergencyMonths = $("emergencyMonths");
+    const currentEmergencySavings = $("currentEmergencySavings");
+    const monthlyEmergencySaving = $("monthlyEmergencySaving");
+
+    const emergencyError = $("emergencyError");
+    const emergencyResult = $("emergencyResult");
+
+    const emergencyTarget = $("emergencyTarget");
+    const emergencyRemaining = $("emergencyRemaining");
+    const emergencyTime = $("emergencyTime");
+
+
+    // Format amounts in Nigerian naira
+    function formatEmergencyNaira(amount) {
+
+        return "₦" + amount.toLocaleString("en-NG", {
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // Calculate emergency fund
+    emergencyForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const expenses = Number(essentialExpenses.value);
+        const months = Number(emergencyMonths.value);
+        const saved = Number(currentEmergencySavings.value);
+        const monthly = Number(monthlyEmergencySaving.value);
+
+
+        emergencyError.textContent = "";
+        emergencyResult.hidden = true;
+
+
+        // Validate inputs
+        if (
+            essentialExpenses.value.trim() === "" ||
+            currentEmergencySavings.value.trim() === "" ||
+            monthlyEmergencySaving.value.trim() === "" ||
+            !Number.isFinite(expenses) ||
+            !Number.isFinite(months) ||
+            !Number.isFinite(saved) ||
+            !Number.isFinite(monthly) ||
+            expenses <= 0 ||
+            ![3, 6, 12].includes(months) ||
+            saved < 0 ||
+            monthly <= 0
+        ) {
+
+            emergencyError.textContent =
+                "Please enter valid amounts for all fields.";
+
+            return;
+
+        }
+
+
+        // Calculate emergency fund target
+        const target = expenses * months;
+
+        if (!Number.isFinite(target)) {
+
+            emergencyError.textContent =
+                "The amounts entered are too large to calculate.";
+
+            return;
+
+        }
+
+
+        // Calculate remaining amount
+        const remaining = Math.max(0, target - saved);
+
+
+        emergencyTarget.textContent =
+            formatEmergencyNaira(target);
+
+        emergencyRemaining.textContent =
+            formatEmergencyNaira(remaining);
+
+
+        // Calculate estimated saving time
+        if (remaining === 0) {
+
+            emergencyTime.textContent =
+                "Goal already achieved!";
+
+        } else {
+
+            const time = Math.ceil(remaining / monthly);
+
+            emergencyTime.textContent =
+                time + (time === 1 ? " month" : " months");
+
+        }
+
+
+        // Display results
+        emergencyResult.hidden = false;
+
+    });
+
+}
+
+
+// Start the calculator when the page is ready
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupEmergencyFundCalculator
+    );
+
+} else {
+
+    setupEmergencyFundCalculator();
+
+}
