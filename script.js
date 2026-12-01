@@ -1260,3 +1260,177 @@ if (document.readyState === "loading") {
     setupEmergencyFundCalculator();
 
 }
+// =====================================
+// DEBT REPAYMENT PLANNER
+// =====================================
+
+function setupDebtRepaymentPlanner() {
+
+    const debtForm = $("debtRepaymentForm");
+
+    // Run only on pages containing the planner
+    if (!debtForm) return;
+
+    const totalDebt = $("totalDebt");
+    const monthlyRepayment = $("monthlyRepayment");
+    const annualInterestRate = $("annualInterestRate");
+
+    const debtError = $("debtError");
+    const debtResult = $("debtResult");
+
+    const debtMonths = $("debtMonths");
+    const debtInterestTotal = $("debtInterestTotal");
+    const debtTotalPaid = $("debtTotalPaid");
+    const debtPayoffDate = $("debtPayoffDate");
+
+
+    // Format Nigerian naira
+    function formatDebtNaira(amount) {
+
+        return "₦" + amount.toLocaleString("en-NG", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+
+    }
+
+
+    // Calculate debt repayment
+    debtForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        debtError.textContent = "";
+        debtResult.hidden = true;
+
+        const debt = Number(totalDebt.value);
+        const repayment = Number(monthlyRepayment.value);
+        const annualRate = Number(annualInterestRate.value);
+
+
+        // Validate inputs
+        if (
+            totalDebt.value.trim() === "" ||
+            monthlyRepayment.value.trim() === "" ||
+            annualInterestRate.value.trim() === "" ||
+            !Number.isFinite(debt) ||
+            !Number.isFinite(repayment) ||
+            !Number.isFinite(annualRate) ||
+            debt <= 0 ||
+            repayment <= 0 ||
+            annualRate < 0 ||
+            annualRate > 100
+        ) {
+
+            debtError.textContent =
+                "Please enter valid debt, repayment and interest amounts.";
+
+            return;
+
+        }
+
+
+        // Convert annual interest to monthly interest
+        const monthlyRate = annualRate / 100 / 12;
+
+        let balance = Math.round(debt * 100) / 100;
+
+        let totalInterest = 0;
+        let totalPaid = 0;
+        let months = 0;
+
+        const maximumMonths = 1200;
+
+
+        // Check whether repayment can cover the interest
+        const firstMonthInterest =
+            Math.round(balance * monthlyRate * 100) / 100;
+
+        if (repayment <= firstMonthInterest) {
+
+            debtError.textContent =
+                "Your monthly repayment must be greater than the monthly interest. Increase your repayment amount.";
+
+            return;
+
+        }
+
+
+        // Calculate monthly repayment
+        while (balance > 0 && months < maximumMonths) {
+
+            const interest =
+                Math.round(balance * monthlyRate * 100) / 100;
+
+            const amountDue =
+                Math.round((balance + interest) * 100) / 100;
+
+            totalInterest += interest;
+
+            const payment = Math.min(repayment, amountDue);
+
+            totalPaid += payment;
+
+            balance =
+                Math.round((amountDue - payment) * 100) / 100;
+
+            months++;
+
+        }
+
+
+        // Check whether repayment is possible within the limit
+        if (balance > 0) {
+
+            debtError.textContent =
+                "Your debt repayment period is too long to calculate. Consider increasing your monthly repayment.";
+
+            return;
+
+        }
+
+
+        // Display results
+        debtMonths.textContent =
+            months + (months === 1 ? " month" : " months");
+
+        debtInterestTotal.textContent =
+            formatDebtNaira(totalInterest);
+
+        debtTotalPaid.textContent =
+            formatDebtNaira(totalPaid);
+
+
+        // Estimate debt-free month
+        const payoffDate = new Date();
+
+        payoffDate.setDate(1);
+        payoffDate.setMonth(payoffDate.getMonth() + months);
+
+        debtPayoffDate.textContent =
+            payoffDate.toLocaleDateString("en-NG", {
+                month: "long",
+                year: "numeric"
+            });
+
+
+        debtResult.hidden = false;
+
+    });
+
+}
+
+
+// Start the planner
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        setupDebtRepaymentPlanner
+    );
+
+} else {
+
+    setupDebtRepaymentPlanner();
+
+}

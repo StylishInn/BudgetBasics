@@ -153,6 +153,221 @@
             <strong id="expenseTotal">₦0</strong>
         </div>
     </div>
+    <!-- SAVINGS GOAL CALCULATOR -->
+
+<div class="panel">
+
+    <h3>2. Savings Goal Calculator</h3>
+
+    <p>Set a savings target and discover how long it will take to reach your goal.</p>
+
+    <form id="savingsGoalForm">
+
+        <label for="savingsTarget">Your savings target (₦)</label>
+
+        <input type="number"
+               id="savingsTarget"
+               placeholder="e.g. 500000"
+               min="0.01"
+               step="any"
+               required>
+
+        <label for="currentSavings">Amount already saved (₦)</label>
+
+        <input type="number"
+               id="currentSavings"
+               placeholder="e.g. 50000"
+               min="0"
+               step="any"
+               value="0"
+               required>
+
+        <label for="monthlySaving">How much can you save monthly? (₦)</label>
+
+        <input type="number"
+               id="monthlySaving"
+               placeholder="e.g. 25000"
+               min="0.01"
+               step="any"
+               required>
+
+        <button type="submit" class="btn primary">
+            Calculate Savings Goal
+        </button>
+
+    </form>
+
+    <p id="savingsError" role="alert"></p>
+
+    <div id="savingsResult" aria-live="polite" hidden>
+
+        <h3>Your Savings Plan</h3>
+
+        <p>Amount remaining:</p>
+        <strong id="savingsRemaining">₦0</strong>
+
+        <p>Estimated time to reach your goal:</p>
+        <strong id="savingsMonths">0 months</strong>
+
+    </div>
+
+</div>
+        <!-- EMERGENCY FUND CALCULATOR -->
+
+<div class="panel">
+
+    <h3>3. Emergency Fund Calculator</h3>
+
+    <p>
+        Calculate how much you need to save to prepare
+        for unexpected expenses.
+    </p>
+
+    <form id="emergencyFundForm">
+
+        <label for="essentialExpenses">
+            Monthly essential expenses (₦)
+        </label>
+
+        <input type="number"
+               id="essentialExpenses"
+               placeholder="e.g. 100000"
+               min="0.01"
+               step="any"
+               required>
+
+        <label for="emergencyMonths">
+            Emergency fund coverage
+        </label>
+
+        <select id="emergencyMonths" required>
+            <option value="3">3 months</option>
+            <option value="6" selected>6 months</option>
+            <option value="12">12 months</option>
+        </select>
+
+        <label for="currentEmergencySavings">
+            Amount already saved (₦)
+        </label>
+
+        <input type="number"
+               id="currentEmergencySavings"
+               placeholder="e.g. 50000"
+               min="0"
+               step="any"
+               value="0"
+               required>
+
+        <label for="monthlyEmergencySaving">
+            How much can you save monthly? (₦)
+        </label>
+
+        <input type="number"
+               id="monthlyEmergencySaving"
+               placeholder="e.g. 20000"
+               min="0.01"
+               step="any"
+               required>
+
+        <button type="submit" class="btn primary">
+            Calculate Emergency Fund
+        </button>
+
+    </form>
+
+    <p id="emergencyError" role="alert"></p>
+
+    <div id="emergencyResult" aria-live="polite" hidden>
+
+        <h3>Your Emergency Fund Plan</h3>
+
+        <p>Recommended emergency fund target:</p>
+        <strong id="emergencyTarget">₦0</strong>
+
+        <p>Amount remaining:</p>
+        <strong id="emergencyRemaining">₦0</strong>
+
+        <p>Estimated time to reach your target:</p>
+        <strong id="emergencyTime">0 months</strong>
+
+    </div>
+
+</div>
+    <!-- DEBT REPAYMENT PLANNER -->
+
+<div class="panel">
+
+    <h3>4. Debt Repayment Planner</h3>
+
+    <p>
+        Plan your debt repayment and estimate how long
+        it will take to become debt-free.
+    </p>
+
+    <form id="debtRepaymentForm">
+
+        <label for="totalDebt">
+            Total outstanding debt (₦)
+        </label>
+
+        <input type="number"
+               id="totalDebt"
+               placeholder="e.g. 500000"
+               min="0.01"
+               step="any"
+               required>
+
+        <label for="monthlyRepayment">
+            Monthly repayment amount (₦)
+        </label>
+
+        <input type="number"
+               id="monthlyRepayment"
+               placeholder="e.g. 50000"
+               min="0.01"
+               step="any"
+               required>
+
+        <label for="annualInterestRate">
+            Annual interest rate (%)
+        </label>
+
+        <input type="number"
+               id="annualInterestRate"
+               placeholder="e.g. 12"
+               min="0"
+               max="100"
+               step="any"
+               value="0"
+               required>
+
+        <button type="submit" class="btn primary">
+            Calculate Debt Repayment
+        </button>
+
+    </form>
+
+    <p id="debtError" role="alert"></p>
+
+    <div id="debtResult" aria-live="polite" hidden>
+
+        <h3>Your Debt Repayment Plan</h3>
+
+        <p>Estimated repayment period:</p>
+        <strong id="debtMonths">0 months</strong>
+
+        <p>Estimated total interest:</p>
+        <strong id="debtInterestTotal">₦0</strong>
+
+        <p>Estimated total repayment:</p>
+        <strong id="debtTotalPaid">₦0</strong>
+
+        <p>Estimated debt-free date:</p>
+        <strong id="debtPayoffDate">--</strong>
+
+    </div>
+
+</div>
 
 
     <!-- FUTURE INCOME CALCULATOR -->
@@ -197,6 +412,7 @@
             This estimate assumes your income stays the same.
         </p>
     </div>
+
 
 
     <!-- UNEXPECTED INCOME PLANNER -->
