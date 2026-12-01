@@ -1460,7 +1460,7 @@ function setupSavingsTracker() {
 
     const historyList = $("trackerHistory");
     const clearButton = $("clearSavingsHistory");
-
+    const downloadButton = $("downloadSavingsReport");
     const storageKey = "budgetBasicsSavingsTracker";
 
 
@@ -1761,7 +1761,101 @@ function setupSavingsTracker() {
 
     });
 
+    // =====================================
+// DOWNLOAD SAVINGS REPORT
+// =====================================
 
+downloadButton.addEventListener("click", function () {
+
+    const total = getTotalSavings();
+
+    const target = trackerData.target;
+
+    const remaining = Math.max(0, target - total);
+
+    const progress = target > 0
+        ? Math.min((total / target) * 100, 100)
+        : 0;
+
+
+    // Prepare report information
+    const reportRows = [
+
+        ["BudgetBasics Savings Report"],
+
+        ["Generated", new Date().toLocaleString("en-NG")],
+
+        ["Savings Target (NGN)", target],
+
+        ["Total Saved (NGN)", total],
+
+        ["Amount Remaining (NGN)", remaining],
+
+        ["Progress (%)", progress.toFixed(1)],
+
+        [],
+
+        ["Contribution Amount (NGN)", "Date"]
+
+    ];
+
+
+    // Add contribution history
+    if (trackerData.contributions.length === 0) {
+
+        reportRows.push(["No contributions recorded", ""]);
+
+    } else {
+
+        trackerData.contributions.forEach(function (entry) {
+
+            reportRows.push([
+                entry.amount,
+                entry.date
+            ]);
+
+        });
+
+    }
+
+
+    // Convert information into CSV format
+    const csvContent = reportRows.map(function (row) {
+
+        return row.map(function (value) {
+
+            return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+
+        }).join(",");
+
+    }).join("\r\n");
+
+
+    // Create downloadable file
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const downloadURL = URL.createObjectURL(blob);
+
+    const downloadLink = document.createElement("a");
+
+    downloadLink.href = downloadURL;
+
+    downloadLink.download = "BudgetBasics-Savings-Report.csv";
+
+    document.body.appendChild(downloadLink);
+
+    downloadLink.click();
+
+    downloadLink.remove();
+
+    setTimeout(function () {
+        URL.revokeObjectURL(downloadURL);
+    }, 1000);
+
+});
     // Show saved information when the page opens
     updateSavingsDisplay();
 
