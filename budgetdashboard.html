@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Financial Dashboard | BudgetBasics</title>
+
+    <meta name="description"
+          content="Monitor your savings, emergency fund, debt repayment and budgeting progress with your BudgetBasics financial dashboard.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="icon" type="image/png" href="budget.png.png">
+
+</head>
+ 
+<body>
+
+    <!-- HEADER -->
+
+    <header class="wrap">
+
+        <a class="footer-logo" href="index.html">BudgetBasics</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="budgcalculators.html">Calculators</a>
+        </nav>
+
+    </header>
+
+
+    <!-- DASHBOARD -->
+
+    <main class="wrap">
+
+        <section>
+
+            <p class="eyebrow">YOUR FINANCIAL OVERVIEW</p>
+
+            <h1>My Financial Dashboard</h1>
+
+            <p>
+                Welcome to your personal financial dashboard.
+                Monitor your savings, financial goals and
+                money management progress in one place.
+            </p>
+
+        </section>
+
+
+        <!-- SAVINGS OVERVIEW -->
+
+        <section class="panel">
+
+            <h2>01 · Savings Overview</h2>
+
+            <div class="two">
+
+                <div>
+                    <small>Total Savings</small>
+                    <h3 id="dashboardSavingsTotal">₦0</h3>
+                </div>
+
+                <div>
+                    <small>Savings Target</small>
+                    <h3 id="dashboardSavingsTarget">₦0</h3>
+                </div>
+
+                <div>
+                    <small>Amount Remaining</small>
+                    <h3 id="dashboardSavingsRemaining">₦0</h3>
+                </div>
+
+            </div>
+
+            <h3>Savings Progress</h3>
+
+            <progress id="dashboardSavingsProgress"
+                      value="0"
+                      max="100">
+            </progress>
+
+            <p id="dashboardSavingsProgressText">
+                0% complete
+            </p>
+
+        </section>
+
+
+        <!-- EMERGENCY FUND -->
+
+        <section class="panel">
+
+            <h2>02 · Emergency Fund</h2>
+
+            <p>Monitor your emergency savings preparation.</p>
+
+            <div class="two">
+
+                <div>
+                    <small>Emergency Fund Target</small>
+                    <h3 id="dashboardEmergencyTarget">Not available yet</h3>
+                </div>
+
+                <div>
+                    <small>Amount Saved</small>
+                    <h3 id="dashboardEmergencySaved">Not available yet</h3>
+                </div>
+
+            </div>
+
+            <a href="budgcalculators.html">
+                Open Emergency Fund Calculator →
+            </a>
+
+        </section>
+
+
+        <!-- DEBT REPAYMENT -->
+
+        <section class="panel">
+
+            <h2>03 · Debt Repayment</h2>
+
+            <p>Monitor your debt repayment progress.</p>
+
+            <div class="two">
+
+                <div>
+                    <small>Outstanding Debt</small>
+                    <h3 id="dashboardDebtBalance">Not available yet</h3>
+                </div>
+
+                <div>
+                    <small>Estimated Repayment Period</small>
+                    <h3 id="dashboardDebtMonths">Not available yet</h3>
+                </div>
+
+            </div>
+
+            <a href="budgcalculators.html">
+                Open Debt Repayment Planner →
+            </a>
+
+        </section>
+
+
+        <!-- BUDGET SUMMARY -->
+
+        <section class="panel">
+
+            <h2>04 · Budget Summary</h2>
+
+            <p>
+                Review your monthly budgeting activities
+                and manage your income and expenses.
+            </p>
+
+            <a href="budgcalculators.html">
+                Open Budget Calculators →
+            </a>
+
+        </section>
+
+
+        <!-- DASHBOARD NOTE -->
+
+        <section class="panel">
+
+            <h2>Your Financial Journey</h2>
+
+            <p>
+                Small financial decisions made consistently
+                can help you build better money management habits.
+            </p>
+
+            <a href="budgetlearning.html">
+                Continue Learning →
+            </a>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="wrap">
+
+            <a class="footer-logo" href="index.html">
+                BudgetBasics
+            </a>
+
+            <p>
+                NextGen BudgetBee · Web Innovation Unleashed
+            </p>
+
+            <div class="footer-links">
+
+                <a href="index.html">Home</a>
+
+                <a href="budgetlearning.html">Learning Topics</a>
+
+                <a href="budgcalculators.html">Calculators</a>
+
+                <a href="budgetfeedback.html">Feedback & Contact</a>
+
+                <a href="privacypolicy.html">Privacy Policy</a>
+
+            </div>
+
+            <p>
+                © 2026 BudgetBasics. Educational project.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
