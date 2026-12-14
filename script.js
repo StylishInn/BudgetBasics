@@ -62,10 +62,13 @@ dropdownButtons.forEach(function (button) {
 // Close dropdown when clicking outside
 document.addEventListener("click", function (event) {
 
-    if (!event.target.closest(".dropdown")) {
+    const clickedInsideDropdown = event.target.closest(".dropdown");
+
+    if (!clickedInsideDropdown) {
 
         $$(".dropdown-menu").forEach(function (menu) {
             menu.classList.remove("open");
+            
         });
 
         dropdownButtons.forEach(function (button) {
@@ -75,7 +78,6 @@ document.addEventListener("click", function (event) {
     }
 
 });
-
 
 // Close mobile navigation when a link is selected
 if (navLinks && menuButton) {
@@ -801,18 +803,7 @@ const contactDropdown = document.getElementById("contactDropdown");
 
 if (contactDropdownBtn && contactDropdown) {
 
-    contactDropdownBtn.addEventListener("click", function (event) {
-
-        event.stopPropagation();
-
-        const isOpen = contactDropdown.classList.toggle("open");
-
-        contactDropdownBtn.setAttribute(
-            "aria-expanded",
-            isOpen
-        );
-
-    });
+    
 
     // Close dropdown when clicking outside
     document.addEventListener("click", function (event) {
